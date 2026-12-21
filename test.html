@@ -5948,7 +5948,7 @@ if(AC4){
       else if(view==='zad'&&kzSel()==='kz3'){header();main.innerHTML=kz3ZadPlan();const pan=main.querySelector('.panel');pan.insertAdjacentHTML('afterbegin',`<div class="modwrap" style="margin:0 0 12px"><span class="modlabel">Kolokvij:</span>${kzChips()}</div>`);return}}}catch(e){}return _rd.apply(this,arguments)}}
   {const _hz=homeZadHtml;homeZadHtml=function(p){const s=kzSel();if(s!=='kz3'&&s!=='sve')return _hz.apply(this,arguments);const Z=p.zad||{},cards=AM5Z.map(k=>{const st=zGroupStat(Z,[k]);return `<div style="border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column"><div style="font-weight:700;font-size:16px">${MODNAME[k]}</div><div style="margin-top:6px"><b style="font-size:24px">${st.n}</b> <span style="color:var(--muted);font-size:13px">riješeno · ${zN(st.pts)} bod.</span></div><div class="row" style="gap:6px;margin-top:10px"><button class="ghost" style="margin:0;padding:5px 10px" data-hz="${k}">Riješi zadatak</button></div></div>`}).join('');
     const h=_hz.apply(this,arguments);if(s==='sve')return h.replace(/<\/div>$/,cards+'</div>');const i=h.indexOf('gap:12px">');return h.slice(0,i+10)+cards+'</div><p class="note" style="margin:8px 0 0">Zadaci s brojevima za ostala gradiva KZ3 su u pripremi.</p>'}}
-  {const _rh=renderHelp;renderHelp=function(){const r=_rh.apply(this,arguments);try{const a=document.getElementById('kz2help');if(a&&!document.getElementById('kz3help'))a.insertAdjacentHTML('afterend',`<p id="kz3help"><b>Gradivo za KZ3</b> (samo na testu, u pripremi): Poluvodička dioda, Bipolarni tranzistor (struje; ZB, ZE i frekvencija), JFET i MOSFET, prema auditornim vježbama AV 10–14. Odabire se gumbom Kolokvij: KZ3. <b>Poluvodička dioda</b> je gotova: Lekcija (pn-dioda, polarizacija, dioda kao sklopka, U-I karakteristika, Shockleyjeva jednadžba, termički napon, utjecaj temperature, matematika s e i ln, postupci za zadatke AV 10), Vježba bez računanja, samo postavljanje formula (među ostalim crtanje U-I karakteristike dio po dio, postupci korak po korak, a nakon odgovora na pitanje o karakteristici slika karakteristike s objašnjenjima) i Zadaci s brojevima (ista struja ili isti napon pri novoj temperaturi, dvije diode). <b>Bipolarni tranzistor: struje</b> je gotov: Lekcija (simbol i elementarni presjek, područja rada i polarizacije, struje na priključcima, presjek npn i pnp tranzistora sa strujama dio po dio, faktori γ, β*, α i β, veze među strujama, postupci za AV 11, spoj i tip iz izlaznih karakteristika), Vježba bez računanja (crtanje presjeka dio po dio klikom na crtežu, upis iznosa u presjek odabirom formula, područja rada, struje, izlazne karakteristike, točka A korak po korak) i Zadaci s brojevima (sve struje iz I<sub>E</sub>, γ i β* ili I<sub>R</sub>; točka A na izlaznoj karakteristici), s presjekom i upisanim iznosima u rješenju. Za ostala gradiva Lekcija, Vježba i Zadaci zasad prikazuju plan.</p>`)}catch(e){}return r}}
+  {const _rh=renderHelp;renderHelp=function(){const r=_rh.apply(this,arguments);try{const a=document.getElementById('kz2help');if(a&&!document.getElementById('kz3help'))a.insertAdjacentHTML('afterend',`<p id="kz3help"><b>Gradivo za KZ3</b> (samo na testu, u pripremi): Poluvodička dioda, Bipolarni tranzistor (struje; ZB, ZE i frekvencija), JFET i MOSFET, prema auditornim vježbama AV 10–14. Odabire se gumbom Kolokvij: KZ3. <b>Poluvodička dioda</b> je gotova: Lekcija (pn-dioda, polarizacija, dioda kao sklopka, U-I karakteristika, Shockleyjeva jednadžba, termički napon, utjecaj temperature, matematika s e i ln, postupci za zadatke AV 10), Vježba bez računanja, samo postavljanje formula (među ostalim crtanje U-I karakteristike dio po dio, postupci korak po korak, a nakon odgovora na pitanje o karakteristici slika karakteristike s objašnjenjima) i Zadaci s brojevima (ista struja ili isti napon pri novoj temperaturi, dvije diode). <b>Bipolarni tranzistor: struje</b> je gotov: Lekcija (simbol i elementarni presjek, područja rada i polarizacije, struje na priključcima, presjek npn i pnp tranzistora sa strujama dio po dio, faktori γ, β*, α i β, veze među strujama, postupci za AV 11, spoj i tip iz izlaznih karakteristika), Vježba bez računanja (crtanje presjeka dio po dio klikom na crtežu, upis iznosa u presjek odabirom formula, područja rada, struje, izlazne karakteristike, točka A korak po korak) i Zadaci s brojevima (sve struje iz I<sub>E</sub>, γ i β* ili I<sub>R</sub>; točka A na izlaznoj karakteristici), s presjekom i upisanim iznosima u rješenju. Presjek se crta kao na AV 11: elektroni crtkanom, a šupljine punom obrubljenom strelicom, tanke strelice pokazuju smjer struje (legenda je ispod crteža). Za ostala gradiva Lekcija, Vježba i Zadaci zasad prikazuju plan.</p>`)}catch(e){}return r}}
 }
 
 /* ===== KZ3: Poluvodička dioda (dio3), prema AV 10 i skripti (pn-dioda), 21. 12. 2026. ===== */
@@ -6300,11 +6300,22 @@ function d3KarEx(o){o=o||{};const W=640,H=420,X0=360,Y0=190,sx=240,F=o.f||[],fs=
 /* elementarni presjek tranzistora sa strujama (kao na AV 11): o.t='npn'|'pnp', o.show=Set dijelova, o.ghost=klikabilni izbor, o.vals=iznosi */
 const D4P=['lay','srcE','srcC','term','maj','majlab','rec','inj','cb0'];
 const d4Show=n=>new Set(D4P.slice(0,n));
-function d4Sec(o){o=o||{};const npn=o.t!=='pnp',S=o.show||new Set(D4P),G=o.ghost||null,V=o.vals||{},T=AC_T,ink='var(--ink)',mut='var(--muted)';
-  const W=760,H=400,yT=60,yB=230,xE=160,xB=330,xC=445,xR=620,ym=145,xl=70,xr=700,yg=350,xb=388;
+function d4Sec(o){o=o||{};const npn=o.t!=='pnp',S=o.show||new Set(D4P),G=o.ghost||null,V=o.vals||{},T=AC_T,ink='var(--ink)',mut='var(--muted)',sh='var(--sheet)';
+  const W=760,yT=60,yB=250,xE=160,xB=330,xC=445,xR=620,ym=155,xl=70,xr=700,yg=375,xb=388,yS=298,xv=400;
+  const leg=o.leg!==false,H=leg?462:410;
   const M=npn?'n':'p',m=npn?'p':'n',cE=npn?ACC.I:ACC.U,cB=npn?ACC.U:ACC.I,sbH=(a,b)=>`${a}<tspan font-size="0.7em" dy="5">${b}</tspan><tspan dy="-5"></tspan>`;
   const tx=(x,y,t,a,fs,c,b)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" ${T} font-size="${fs||18}" ${b?'font-weight="700"':''} fill="${c||ink}">${t}</text>`;
   const ln=(a,b,c,d,col,w,dash,mk)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col||ink}" stroke-width="${w||2.2}" ${dash?'stroke-dasharray="7 5"':''} ${mk?`marker-end="url(#${mk})"`:''}/>`;
+  /* šuplja (obrubljena) strelica kao na AV 11: elektroni crtkano, šupljine puna linija */
+  const hol=(d,col,el,fd)=>(fd?`<path d="${fd}" fill="${sh}" stroke="none"/>`:'')+`<path d="${d}" fill="${fd?'none':sh}" stroke="${col}" stroke-width="2.2" stroke-linejoin="miter" ${el?'stroke-dasharray="7 4.5"':''}/>`;
+  const P=a=>a.map((p,i)=>(i?'L':'M')+(+p[0]).toFixed(1)+' '+(+p[1]).toFixed(1)).join('');
+  /* cijev duž krivulje sa šupljim vrhom; dio iznad yCut (unutar druge strelice) samo se ispuni, bez obruba */
+  const tube=(C,hw,hl,hh,yCut)=>{const Lf=[],Rt=[];C.forEach((p,i)=>{const a=C[Math.max(0,i-1)],b=C[Math.min(C.length-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;Lf.push([p[0]+dy*hw,p[1]-dx*hw]);Rt.push([p[0]-dy*hw,p[1]+dx*hw])});
+    const e=C[C.length-1],q=C[C.length-2];let dx=e[0]-q[0],dy=e[1]-q[1];const d=Math.hypot(dx,dy);dx/=d;dy/=d;
+    const hd=[[e[0]+dy*hh,e[1]-dx*hh],[e[0]+dx*hl,e[1]+dy*hl],[e[0]-dy*hh,e[1]+dx*hh]];
+    const cut=A=>{const i=A.findIndex(p=>p[1]>=yCut);if(i<=0)return A;const a=A[i-1],b=A[i],t=(yCut-a[1])/(b[1]-a[1]);return [[a[0]+(b[0]-a[0])*t,yCut],...A.slice(i)]};
+    return {f:P([...Lf,...hd,...Rt.slice().reverse()])+'Z',s:P([...cut(Lf),...hd,...cut(Rt).reverse()])}};
+  const bz=(p0,p1,p2,p3,n)=>{const r=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;r.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]])}return r};
   let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="d4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ink}"/></marker><marker id="d4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ACC.I}"/></marker></defs>`;
   /* slojevi, oznake i kontakti */
   if(S.has('lay')){
@@ -6314,7 +6325,7 @@ function d4Sec(o){o=o||{};const npn=o.t!=='pnp',S=o.show||new Set(D4P),G=o.ghost
     s+=`<rect x="${xE-9}" y="${ym-42}" width="9" height="84" fill="${ink}"/><rect x="${xR}" y="${ym-42}" width="9" height="84" fill="${ink}"/><rect x="${xb-34}" y="${yB}" width="68" height="9" fill="${ink}"/>`;
     s+=ln(xE-9,ym,xl,ym)+ln(xl,ym,xl,yg)+ln(xl,yg,xr,yg)+ln(xR+9,ym,xr,ym)+ln(xr,ym,xr,yg)+ln(xb,yB+9,xb,yg)+`<circle cx="${xb}" cy="${yg}" r="4.5" fill="${ink}"/>`+ln(xb,yg,xb,yg+16)+ln(xb-16,yg+16,xb+16,yg+16)+ln(xb-10,yg+22,xb+10,yg+22)+ln(xb-4,yg+28,xb+4,yg+28)}
   /* izvori: + na gornjem ili donjem kraju */
-  const bat=(x,top,lab,la)=>{const y=270,a=top?-7:7;return `<rect x="${x-22}" y="${y-13}" width="44" height="26" fill="var(--sheet)"/>`+ln(x-20,y+a,x+20,y+a,ink,2.6)+ln(x-10,y-a,x+10,y-a,ink,5.5)+tx(x+(la==='end'?-26:26),y+a+(top?-4:18),'+',la==='end'?'end':'start',24,ACC.U,1)+tx(x+(la==='end'?26:-26),y+6,lab,la==='end'?'start':'end',19,ink,1)};
+  const bat=(x,top,lab,la)=>{const y=yS,a=top?-7:7;return `<rect x="${x-22}" y="${y-13}" width="44" height="26" fill="${sh}"/>`+ln(x-20,y+a,x+20,y+a,ink,2.6)+ln(x-10,y-a,x+10,y-a,ink,5.5)+tx(x+(la==='end'?-26:26),y+a+(top?-4:18),'+',la==='end'?'end':'start',24,ACC.U,1)+tx(x+(la==='end'?26:-26),y+6,lab,la==='end'?'start':'end',19,ink,1)};
   const polE=npn?false:true,polC=npn?true:false;   /* + gore (prema E ili C) */
   if(S.has('srcE'))s+=bat(xl,polE,sbH('U','EB'),'start');
   if(S.has('srcC'))s+=bat(xr,polC,sbH('U','CB'),'end');
@@ -6322,29 +6333,43 @@ function d4Sec(o){o=o||{};const npn=o.t!=='pnp',S=o.show||new Set(D4P),G=o.ghost
   if(S.has('term')){s+=ln(xE-62,ym-16,xE-20,ym-16,ACC.I,2.6,0,'d4b')+tx(xE-42,ym-26,sbH('I','E'),'middle',18,ink,1)+(V.IE?tx(xE-38,ym-50,`= ${V.IE}`,'middle',15,ink,1):'');
     s+=ln(xR+62,ym-16,xR+20,ym-16,ACC.I,2.6,0,'d4b')+tx(xR+42,ym-26,sbH('I','C'),'middle',18,ink,1)+(V.IC?tx(xR+44,ym-50,`= ${V.IC}`,'middle',15,ink,1):'');
     s+=ln(xb+16,yg-12,xb+16,yB+26,ACC.I,2.6,0,'d4b')+tx(xb+26,yg-34,sbH('I','B')+(V.IB?` = ${V.IB}`:''),'start',18,ink,1)}
-  /* većinski nosioci emitera: široka strelica E → C (elektroni crtkano, šupljine puna crta) */
-  const cM=npn?ACC.I:ACC.U,cm=npn?ACC.U:ACC.I;
-  if(S.has('maj')){const y1=82,y2=118,hx=xR-66,tip=xR-22;
-    s+=`<path d="M${xE+28} ${y1}L${hx} ${y1}L${hx} ${y1-14}L${tip} ${(y1+y2)/2}L${hx} ${y2+14}L${hx} ${y2}L${xE+28} ${y2}Z" fill="var(--sheet)" fill-opacity="0.75" stroke="${cM}" stroke-width="2.6" ${npn?'stroke-dasharray="8 5"':''} stroke-linejoin="round"/>`;
-    s+=tx((xE+xB)/2+8,y1-6,npn?'elektroni →':'šupljine →','middle',13,cM)}
-  if(S.has('majlab')){const yl=106;
-    s+=tx((xE+xB)/2+12,yl,sbH('I',M+'E'),'middle',19,ink,1)+tx((xC+xR)/2-20,yl,sbH('I',M+'C'),'middle',19,ink,1);
-    if(npn){s+=ln((xE+xB)/2+30,yl-20,(xE+xB)/2-6,yl-20,ink,1.8,0,'d4a')+ln((xC+xR)/2-2,yl-20,(xC+xR)/2-38,yl-20,ink,1.8,0,'d4a')}
-    if(V.ME)s+=tx((xE+xB)/2+12,yl+48,`= ${V.ME}`,'middle',16,ink,1);if(V.MC)s+=tx((xC+xR)/2-20,yl+48,`= ${V.MC}`,'middle',16,ink,1)}
-  /* rekombinacija u bazi */
-  if(S.has('rec')){const x=xb+6;s+=`<path d="M${x-10} 120Q${x-10} 140 ${x-2} 160" fill="none" stroke="${cM}" stroke-width="2.4" ${npn?'stroke-dasharray="6 4"':''} marker-end="url(#d4a)"/>`;
-    s+=npn?ln(x+8,yB-4,x+8,176,cm,2.6,0,'d4a'):ln(x+8,158,x+8,212,ink,2,0,'d4a');
-    s+=tx(x+18,196,sbH('I','R'),'start',19,ink,1)+(V.R?tx(x+18,216,`= ${V.R}`,'start',15,ink,1):'')}
-  /* injekcija iz baze u emiter */
-  if(S.has('inj')){const x0=xb-30,yU=196;
-    s+=`<path d="M${x0} ${yB-4}L${x0} ${yU}Q${x0} ${yU-10} ${x0-12} ${yU-10}L${xB-60} ${yU-10}" fill="none" stroke="${cm}" stroke-width="2.6" ${npn?'':'stroke-dasharray="7 5"'} marker-end="url(#d4a)"/>`;
-    s+=tx(xE+14,yU+18,sbH('I',m+'E')+(V.mE?` = ${V.mE}`:''),'start',19,ink,1)+tx(xB-66,yU-16,npn?'šupljine ←':'elektroni ←','end',13,cm)}
+  /* boje nosilaca: elektroni plavo (crtkano), šupljine crveno (puna linija) */
+  const cM=npn?ACC.I:ACC.U,cm=npn?ACC.U:ACC.I,eM=npn,em=!npn;
+  /* većinski nosioci emitera: široka šuplja strelica E → C */
+  const y1=78,y2=128,yc=(y1+y2)/2;
+  if(S.has('maj')){const x0=xE+26,hx=xR-78,tip=xR-24,f=13;
+    s+=hol(P([[x0,y1],[hx,y1],[hx,y1-f],[tip,yc],[hx,y2+f],[hx,y2],[x0,y2]])+'Z',cM,eM)}
+  if(S.has('majlab')){const yl=yc+9,xa=(xE+xB)/2+14,xc=(xC+xR)/2-26;
+    s+=tx(xa,yl,sbH('I',M+'E'),'middle',19,ink,1)+tx(xc,yl,sbH('I',M+'C'),'middle',19,ink,1);
+    if(npn){s+=ln(xa+20,y1+12,xa-16,y1+12,ink,1.8,0,'d4a')+ln(xc+20,y1+12,xc-16,y1+12,ink,1.8,0,'d4a')}
+    if(V.ME)s+=tx(xa,y2+26,`= ${V.ME}`,'middle',16,ink,1);if(V.MC)s+=tx(xc,y2+26,`= ${V.MC}`,'middle',16,ink,1)}
+  /* nosioci iz priključka baze: stablo odozdo, grana gore (rekombinacija, I_R) i grana ulijevo u emiter (injekcija) */
+  const hasR=S.has('rec'),hasI=S.has('inj');
+  if(hasR||hasI){const uw=8,ux1=xv-uw,ux2=xv+uw,uTip=176,uH=190,uf=15,sx1=xv-20,sx2=ux2,yL1=208,yL2=226,yLm=(yL1+yL2)/2,hxL=xB-34,tL=hxL-17,lf=16,r=9,r2=7;
+    let d=`M${hasI?sx1:ux1} ${yB}`;
+    if(hasI){d+=`L${sx1} ${yL2+r}A${r} ${r} 0 0 0 ${sx1-r} ${yL2}L${hxL} ${yL2}L${hxL} ${yLm+lf}L${tL} ${yLm}L${hxL} ${yLm-lf}L${hxL} ${yL1}`;
+      d+=hasR?`L${ux1-r2} ${yL1}A${r2} ${r2} 0 0 0 ${ux1} ${yL1-r2}`:`L${sx2-r} ${yL1}A${r} ${r} 0 0 1 ${sx2} ${yL1+r}`}
+    if(hasR)d+=`L${ux1} ${uH}L${xv-uf} ${uH}L${xv} ${uTip}L${xv+uf} ${uH}L${ux2} ${uH}`;
+    d+=`L${hasI?sx2:ux2} ${yB}`;
+    s+=hol(d,cm,em)}
+  /* rekombinacija: zakrivljena šuplja strelica iz glavne strelice prema dolje */
+  if(hasR){const R=36,cy=y2+22,a0=-50*Math.PI/180,arc=[];for(let i=0;i<=14;i++){const a=a0-i/14*a0;arc.push([xv-R+R*Math.cos(a),cy+R*Math.sin(a)])}arc.push([xv,cy+6]);const t=tube(arc,7,13,14,y2);
+    s+=hol(t.s,cM,eM,t.f);
+    if(npn)s+=tx(xv+24,198,sbH('I','R'),'start',19,ink,1)+(V.R?tx(xv+24,218,`= ${V.R}`,'start',15,ink,1):'');
+    else s+=ln(xv+26,176,xv+26,216,ink,1.8,0,'d4a')+tx(xv+36,202,sbH('I','R'),'start',19,ink,1)+(V.R?tx(xv+36,222,`= ${V.R}`,'start',15,ink,1):'')}
+  /* injekcija iz baze u emiter: oznaka lijevo od vrha strelice */
+  if(hasI){const xt=xB-58;s+=tx(xt,223,sbH('I',m+'E'),'end',19,ink,1)+(V.mE?tx(xt,243,`= ${V.mE}`,'end',15,ink,1):'');
+    if(!npn)s+=ln(xB-82,190,xB-42,190,ink,1.8,0,'d4a')}
   /* reverzna struja zasićenja spoja CB */
-  if(S.has('cb0')){s+=`<path d="M${xC+58} ${yB-34}Q${xC+30} ${yB-38} ${xC-8} ${yB-56}" fill="none" stroke="${ink}" stroke-width="1.6" marker-end="url(#d4a)"/>`+tx(xC+62,yB-28,sbH('I','CB0')+(V.CB0?` = ${V.CB0}`:''),'start',17,ink,1)}
+  if(S.has('cb0')){s+=`<path d="M${xC+56} ${yB-20}Q${xC+26} ${yB-24} ${xC-8} ${yB-8}" fill="none" stroke="${ink}" stroke-width="1.6" marker-end="url(#d4a)"/>`+tx(xC+60,yB-13,sbH('I','CB0')+(V.CB0?` = ${V.CB0}`:''),'start',17,ink,1)}
+  /* legenda */
+  if(leg){const y=yg+58,it=(x,el,col,lab)=>`<path d="M${x} ${y-7}L${x+36} ${y-7}L${x+36} ${y-13}L${x+52} ${y}L${x+36} ${y+13}L${x+36} ${y+7}L${x} ${y+7}Z" fill="${sh}" stroke="${col}" stroke-width="2" ${el?'stroke-dasharray="6 3.5"':''}/>`+tx(x+60,y+6,lab,'start',17,ink);
+    s+=`<rect x="12" y="${y-22}" width="${W-24}" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="1.4"/>`;
+    s+=it(28,1,ACC.I,'crtkano: elektroni')+it(268,0,ACC.U,'puna linija: šupljine')+ln(520,y,566,y,ink,1.8,0,'d4a')+tx(574,y+6,'tanka: smjer struje','start',17,ink)}
   /* klikabilni izbor (Vježba: crtanje dio po dio) */
   if(G){const g=(k,inner,lab)=>`<g class="vdg" data-d4g="${k}" tabindex="0" role="button" aria-label="${lab}">${inner}</g>`,gc='var(--muted)';
-    if(G.k==='polE'||G.k==='polC'){const x=G.k==='polE'?xl:xr,y=270;s+=`<rect x="${x-22}" y="${y-13}" width="44" height="26" fill="var(--sheet)"/>`+ln(x-16,y-7,x+16,y-7,gc,2,1)+ln(x-16,y+7,x+16,y+7,gc,2,1);
-      s+=g('top',`<circle cx="${x}" cy="${y-40}" r="19" fill="var(--sheet)" stroke="${gc}" stroke-width="2" stroke-dasharray="5 4"/>`+tx(x,y-32,'+','middle',26,gc,1),'plus gore')+g('bot',`<circle cx="${x}" cy="${y+40}" r="19" fill="var(--sheet)" stroke="${gc}" stroke-width="2" stroke-dasharray="5 4"/>`+tx(x,y+48,'+','middle',26,gc,1),'plus dolje')}
+    if(G.k==='polE'||G.k==='polC'){const x=G.k==='polE'?xl:xr,y=yS;s+=`<rect x="${x-22}" y="${y-13}" width="44" height="26" fill="${sh}"/>`+ln(x-16,y-7,x+16,y-7,gc,2,1)+ln(x-16,y+7,x+16,y+7,gc,2,1);
+      s+=g('top',`<circle cx="${x}" cy="${y-40}" r="19" fill="${sh}" stroke="${gc}" stroke-width="2" stroke-dasharray="5 4"/>`+tx(x,y-32,'+','middle',26,gc,1),'plus gore')+g('bot',`<circle cx="${x}" cy="${y+40}" r="19" fill="${sh}" stroke="${gc}" stroke-width="2" stroke-dasharray="5 4"/>`+tx(x,y+48,'+','middle',26,gc,1),'plus dolje')}
     if(G.k==='flow'){s+=g('r',`<rect x="${xE+20}" y="${yT+8}" width="${xR-xE-40}" height="40" fill="transparent"/>`+ln(xE+40,yT+28,xR-40,yT+28,gc,4,1,'d4a')+tx((xE+xR)/2,yT+22,'prema kolektoru','middle',15,gc),'prema kolektoru')+g('l',`<rect x="${xE+20}" y="${yT+60}" width="${xR-xE-40}" height="40" fill="transparent"/>`+ln(xR-40,yT+80,xE+40,yT+80,gc,4,1,'d4a')+tx((xE+xR)/2,yT+74,'prema emiteru','middle',15,gc),'prema emiteru')}
     if(G.k==='reg'){[['E',xE,xB],['B',xB,xC],['C',xC,xR]].forEach(([k,a,b])=>{s+=g(k,`<rect x="${a+4}" y="${yT+4}" width="${b-a-8}" height="${yB-yT-8}" rx="6" fill="var(--mark)" fill-opacity="0.14" stroke="${gc}" stroke-width="2" stroke-dasharray="6 5"/>`+tx((a+b)/2,yB-14,k,'middle',22,gc,1),'područje '+k)})}
     if(G.k==='jun'){[['EB',xB],['CB',xC]].forEach(([k,x])=>{s+=g(k,`<rect x="${x-16}" y="${yT}" width="32" height="${yB-yT}" fill="var(--mark)" fill-opacity="0.18" stroke="${gc}" stroke-width="2" stroke-dasharray="6 5"/>`+tx(x,yB+28,'spoj '+k,'middle',16,gc,1),'spoj '+k)})}}
@@ -6375,8 +6400,8 @@ const D4TXT={
     '<b>Struje priključnica:</b> po dogovoru <b>sve ulaze</b> u tranzistor. Stvarni smjer određuje predznak: kod npn je I<sub>E</sub> &lt; 0, a I<sub>B</sub> &gt; 0 i I<sub>C</sub> &gt; 0. Uvijek vrijedi I<sub>E</sub> + I<sub>B</sub> + I<sub>C</sub> = 0.',
     '<b>Većinski nosioci emitera:</b> elektroni iz emitera prolaze propusni spoj EB, ulaze u bazu, a velika većina prijeđe u kolektor. Široka strelica je crtkana jer prikazuje gibanje <b>elektrona</b>.',
     '<b>Nazivi:</b> struja elektrona u emiteru je <b>I<sub>nE</sub></b>, a u kolektoru <b>I<sub>nC</sub></b>. Smjer struje suprotan je gibanju elektrona (male strelice ←).',
-    '<b>Rekombinacija:</b> dio elektrona u bazi naiđe na šupljine i rekombinira se: to je <b>I<sub>R</sub></b>. Zato je I<sub>nC</sub> = I<sub>nE</sub> − I<sub>R</sub> = β*·I<sub>nE</sub>.',
-    '<b>Injekcija iz baze:</b> većinski nosioci baze (šupljine) prelaze propusni spoj u emiter: struja <b>I<sub>pE</sub></b>. Ona ne ide u kolektor, pa smanjuje γ.',
+    '<b>Rekombinacija:</b> dio elektrona u bazi naiđe na šupljine i rekombinira se (crtkani luk prema dolje). Šupljine za rekombinaciju dolaze kroz priključak baze (puna strelica odozdo): to je struja <b>I<sub>R</sub></b>. Zato je I<sub>nC</sub> = I<sub>nE</sub> − I<sub>R</sub> = β*·I<sub>nE</sub>.',
+    '<b>Injekcija iz baze:</b> većinski nosioci baze (šupljine) prelaze propusni spoj u emiter: struja <b>I<sub>pE</sub></b> (puna strelica skreće ulijevo). Ona ne ide u kolektor, pa smanjuje γ. Obje grane dolaze kroz priključak baze: I<sub>B</sub> = I<sub>pE</sub> + I<sub>R</sub>.',
     '<b>I<sub>CB0</sub>:</b> kroz nepropusni spoj CB teče i reverzna struja zasićenja (manjinski nosioci). Vrlo je mala i u zadacima se zanemaruje.',
     '<b>Iznosi:</b> uz svaku struju upiše se iznos. Tipične vrijednosti s predavanja: I<sub>E</sub> = −1000 μA, I<sub>nE</sub> = 995 μA, I<sub>pE</sub> = 5 μA, I<sub>R</sub> = 3 μA, I<sub>B</sub> = 8 μA, I<sub>nC</sub> = I<sub>C</sub> = 992 μA.'],
   pnp:['<b>Slojevi:</b> pnp je <b>p – n – p</b>. Crta se isto kao npn, samo su tipovi poluvodiča zamijenjeni.',
@@ -6385,8 +6410,8 @@ const D4TXT={
     '<b>Struje priključnica:</b> opet sve ulaze po dogovoru. Kod pnp je I<sub>E</sub> &gt; 0, a I<sub>B</sub> &lt; 0 i I<sub>C</sub> &lt; 0.',
     '<b>Većinski nosioci emitera:</b> šupljine iz emitera prolaze kroz bazu u kolektor. Strelica je puna jer šupljine idu u smjeru struje.',
     '<b>Nazivi:</b> struja šupljina u emiteru je <b>I<sub>pE</sub></b>, a u kolektoru <b>I<sub>pC</sub></b>.',
-    '<b>Rekombinacija:</b> dio šupljina se u bazi rekombinira s elektronima: <b>I<sub>R</sub></b>, pa je I<sub>pC</sub> = I<sub>pE</sub> − I<sub>R</sub> = β*·I<sub>pE</sub>.',
-    '<b>Injekcija iz baze:</b> elektroni iz baze prelaze u emiter: struja <b>I<sub>nE</sub></b> (crtkano, elektroni).',
+    '<b>Rekombinacija:</b> dio šupljina se u bazi rekombinira (puni luk prema dolje) s elektronima koji dolaze kroz priključak baze (crtkana strelica odozdo). Struja <b>I<sub>R</sub></b> ima smjer suprotan gibanju elektrona (tanka strelica ↓), pa je I<sub>pC</sub> = I<sub>pE</sub> − I<sub>R</sub> = β*·I<sub>pE</sub>.',
+    '<b>Injekcija iz baze:</b> elektroni iz baze prelaze u emiter (crtkana strelica skreće ulijevo): struja <b>I<sub>nE</sub></b>, a njezin je smjer suprotan gibanju elektrona (tanka strelica →). Obje grane dolaze kroz priključak baze, pa je I<sub>B</sub> = −(I<sub>nE</sub> + I<sub>R</sub>).',
     '<b>I<sub>CB0</sub>:</b> reverzna struja zasićenja nepropusnog spoja CB, zanemaruje se.',
     '<b>Iznosi:</b> za isti tranzistor kao npn, ali pnp: I<sub>E</sub> = 1000 μA, I<sub>pE</sub> = 995 μA, I<sub>nE</sub> = 5 μA, I<sub>R</sub> = 3 μA, I<sub>B</sub> = −8 μA, I<sub>pC</sub> = 992 μA, I<sub>C</sub> = −992 μA.']};
 const D4LV={npn:{IE:'−1000 μA',ME:'995 μA',mE:'5 μA',R:'3 μA',IB:'8 μA',MC:'992 μA',IC:'992 μA'},pnp:{IE:'1000 μA',ME:'995 μA',mE:'5 μA',R:'3 μA',IB:'−8 μA',MC:'992 μA',IC:'−992 μA'}};
@@ -6810,6 +6835,7 @@ async function courseStats(){if(!Remote)return;let rows=null;try{const {data,err
   const an=(sec,k)=>()=>{if(!need())return;if(!(typeof isAdmin!=='undefined'&&isAdmin))return toast('Samo za administratora.');view='fb';adTab='an';anSec=sec;anNick=null;if(k)anKz=k;render();scrollTo(0,0)};
   /* [datum, naslov, opis, radnja, samo za administratora] – najnoviji datum na vrhu */
   const T=[
+    ['21. 12.','KZ3 tranzistor: presjek kao na AV 11','Strelice nosilaca su šuplje kao na AV 11 (glavna strelica, luk rekombinacije, strelica iz baze koja se grana), s legendom: crtkano elektroni, puna linija šupljine, tanka strelica smjer struje',()=>{if(!need())return;kzPick('kz3');const p=prof();p.module='bjt3';view='lesson';render();scrollTo(0,0)}],
     ['21. 12.','KZ3: Bipolarni tranzistor: struje','Lekcija (presjek dio po dio), Vježba: crtanje presjeka klikom i upis iznosa, Zadaci kao AV 11 s presjekom u rješenju',()=>{if(!need())return;kzPick('kz3');const p=prof();p.module='bjt3';testType='b_crt';view='practice';acq=null;render();scrollTo(0,0)}],
     ['21. 12.','KZ3 dioda: Vježba bez računanja','pitanja s računom zamijenjena su formulama; nakon odgovora o karakteristici slika s objašnjenjem; kvadratna jednadžba formulom',()=>{if(!need())return;kzPick('kz3');const p=prof();p.module='dio3';testType='d_kar';view='practice';acq=null;render();scrollTo(0,0)}],
     ['21. 12.','KZ3: Poluvodička dioda','Lekcija, Vježba bez kalkulatora (crtanje karakteristike dio po dio, postupci korak po korak) i Zadaci kao na AV 10',()=>{if(!need())return;kzPick('kz3');const p=prof();p.module='dio3';lessonX=null;view='lesson';render();scrollTo(0,0)}],
